@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird - Educational Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Game Container -->
+    <div id="game-container">
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <div id="score-display">0</div>
+            <div id="start-screen" class="screen active">
+                <h1>Flappy Bird</h1>
+                <p>Educational Edition</p>
+                <button id="start-btn">Start Game</button>
+                <div class="instructions">
+                    <p>Press SPACE or Click to jump</p>
+                    <p>Avoid the pipes!</p>
+                </div>
+            </div>
+            <div id="game-over-screen" class="screen">
+                <h2>Game Over!</h2>
+                <div class="final-score">Score: <span id="final-score">0</span></div>
+                <div class="best-score">Best: <span id="best-score">0</span></div>
+                <button id="restart-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Console for Debugging -->
+    <div id="debug-console">
+        <h3>Debug Console (Educational)</h3>
+        <div id="debug-info">
+            <p>Velocity: <span id="debug-velocity">0</span></p>
+            <p>Position: <span id="debug-position">0</span></p>
+            <p>Pipe Count: <span id="debug-pipes">0</span></p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

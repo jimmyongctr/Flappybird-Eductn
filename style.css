@@ -1,0 +1,184 @@
+/* Educational Flappy Bird Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: white;
+}
+
+#game-container {
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #70c5ce; /* Sky blue background */
+}
+
+#gameCanvas {
+    display: block;
+    background: linear-gradient(to bottom, #70c5ce 0%, #70c5ce 80%, #ded895 80%, #ded895 100%);
+}
+
+/* UI Layer Overlay */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#score-display {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.screen h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #ffd700;
+    text-shadow: 3px 3px 0 #000;
+}
+
+.screen h2 {
+    font-size: 32px;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 20px;
+}
+
+.instructions {
+    margin-top: 20px;
+    text-align: center;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.instructions p {
+    margin: 5px 0;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    background: #4ecdc4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #44a08d;
+    transition: transform 0.1s, box-shadow 0.1s;
+    pointer-events: all;
+}
+
+button:hover {
+    background: #45b7b8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #44a08d;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #44a08d;
+}
+
+.final-score, .best-score {
+    font-size: 20px;
+    margin: 10px 0;
+    color: white;
+}
+
+.best-score {
+    color: #ffd700;
+    margin-bottom: 30px;
+}
+
+/* Debug Console - Educational Feature */
+#debug-console {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0,0,0,0.8);
+    border-radius: 8px;
+    min-width: 400px;
+    border: 2px solid #4ecdc4;
+}
+
+#debug-console h3 {
+    color: #4ecdc4;
+    margin-bottom: 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #4ecdc4;
+    padding-bottom: 5px;
+}
+
+#debug-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    font-size: 12px;
+}
+
+#debug-info p {
+    color: #aaa;
+}
+
+#debug-info span {
+    color: #4ecdc4;
+    font-weight: bold;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    #game-container {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+}
